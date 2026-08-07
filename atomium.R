@@ -1,7 +1,7 @@
 # Projective geometry exercise: focal length estimation + stereographic reprojection + orthographic
 # viewpoint transformation
 # www.overfitting.net
-# https://www.overfitting.net/XXX
+# https://www.overfitting.net/2026/08/ejercicio-de-geometria-proyectiva.html
 
 library(Rcpp)
 library(tiff)
@@ -279,7 +279,7 @@ get_rectifying_rotation <- function(H, W, fl_FF_mm, pts) {
 
 # The estimated focal length will be used to perform the next step (stereograpic reprojection)
 
-# Atomium (Brussels)
+# Trapezoid coordinates on the Atomium (Brussels)
 width=1440; height=1913
 x=c(152,  498, 1069, 977)  # top-left, bottom-left, bottom-right, top-right
 y=c(434, 1509, 1097, 530)
@@ -319,6 +319,7 @@ sourceCpp("camera_rotation.cpp")
 img <- readTIFF("atomium.tif")  # read linear image again
 img <- readTIFF("atomium_back2linear.tif")  # read linear image again
 
+# Reading the centre of the 4 reference spheres 
 esquinas <- matrix(c(
     330,  492,   # p1: TL
     591,  1409,  # p2: BL
